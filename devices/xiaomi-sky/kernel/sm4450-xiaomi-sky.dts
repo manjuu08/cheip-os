@@ -2356,10 +2356,12 @@
 		vdd-rxtx-supply = <&vreg_l21b_1p8>;
 		vdd-px-supply = <&vreg_l21b_1p8>;
 		vdd-mic-bias-supply = <&vph_pwr>;
-		qcom,micbias1-microvolt = <2700000>;
-		qcom,micbias2-microvolt = <2700000>;
-		qcom,micbias3-microvolt = <2700000>;
-		qcom,micbias4-microvolt = <2700000>;
+		/* stock uses 2.7 V, but mainline's MBHC thresholds are tuned for
+		 * 1.8 V: at 2.7 V a re-plugged headset is reported as line out */
+		qcom,micbias1-microvolt = <1800000>;
+		qcom,micbias2-microvolt = <1800000>;
+		qcom,micbias3-microvolt = <1800000>;
+		qcom,micbias4-microvolt = <1800000>;
 		qcom,rx-device = <&wcd937x_rx>;
 		qcom,tx-device = <&wcd937x_tx>;
 		#sound-dai-cells = <1>;
